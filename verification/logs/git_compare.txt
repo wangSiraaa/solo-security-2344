@@ -1,0 +1,13 @@
+git original-tree comparison
+commit: c9df63fd5ac7936a875cc10ec7a7f20783ffc9f3 (Initial task materials 2344)
+worktree: .verify/original-tree
+generated_at: 2026-12-06T01:35:35Z
+ORIGINAL replay: OK (1 tests)
+ORIGINAL stamp: OK (1 tests)
+ORIGINAL suite: OK (24 tests)
+MAIN replay: OK (1 tests)
+MAIN stamp: OK (1 tests)
+MAIN suite: OK (44 tests)
+TRACKED PY SOURCE CHANGED: 0
+TRACKED DOCS CHANGED: 1
+UNTRACKED ENTRIES: 10

@@ -1,0 +1,6 @@
+test_replay_preserves_public_release_and_charge (__main__.RepeatAcknowledgedRelease.test_replay_preserves_public_release_and_charge) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,24 @@
+========================================================================
+恢复盘演练：一张恢复盘能带走几块展板的承诺？
+========================================================================
+小盘容量 16384 B；登记承诺 6 端
+方案A(共享底稿) 带走 5 端: ['T-A1', 'T-B1', 'T-A2', 'T-C1', 'T-B2']（截断 ['T-D1']）
+方案B(按端成包·对照) 带走 1 端: ['T-A1']（截断 ['T-B1']）
+
+[R0] R0-原盘全材（签序基线） booted=5 failed=0 not_carried=1
+   booted: ['T-A1', 'T-B1', 'T-A2', 'T-C1', 'T-B2']
+   failed: [] reasons: {'material_not_on_disk': 1}
+
+[R1] R1-撤去一份真正可用的出版表 booted=3 failed=2 not_carried=1
+   booted: ['T-A1', 'T-A2', 'T-C1']
+   failed: ['T-B1', 'T-B2'] reasons: {'material_missing_after_packing': 2, 'material_not_on_disk': 1}
+
+[R2] R2-高优先终端换旧读头（材料原样） booted=2 failed=3 not_carried=1
+   booted: ['T-A2', 'T-C1']
+   failed: ['T-A1', 'T-B1', 'T-B2'] reasons: {'package_version_unreadable_by_head': 1, 'material_missing_after_packing': 2, 'material_not_on_disk': 1}
+
+R1 removed: ['bases/d43691f3aa1f16f1.base.zlb', 'bases/d43691f3aa1f16f1.base.zlb.sig']
+disk bytes identical R1->R2: True
+short replays: True True | repickup idempotent: True
+
+报告已写入 RECOVERY_REPORT.md；明细见 verification/drill_comparison.json
